@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>klavidor-server</Name>
+  <Repository>ghcr.io/arsslensoft/klavidor-server:0.6</Repository>
+  <Registry>https://github.com/Arsslensoft/Klavidor-Server/pkgs/container/klavidor-server</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Arsslensoft/Klavidor-Server/issues</Support>
+  <Project>https://github.com/Arsslensoft/Klavidor-Server</Project>
+  <Overview>Klavidor Server is a self-hosted, end-to-end encrypted server for the Klavidor password manager and authenticator. It syncs logins, one-time codes, passkeys and files between the mobile app, the browser extension and its built-in web vault, and shares them with family or a team.&#xD;
+&#xD;
+Before the first start: the web vault needs HTTPS, so put a reverse proxy with a certificate in front (Nginx Proxy Manager, SWAG, Caddy or Traefik) and set Domain to that address.&#xD;
+&#xD;
+First start: the server writes a one-time setup code to its log (click the container, then Logs). The setup page asks for it to create the first admin.</Overview>
+  <Category>Security: Tools: Network:Web</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Arsslensoft/unraid-templates/main/templates/klavidor-server.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Arsslensoft/unraid-templates/main/klavidor-server.png</Icon>
+  <!-- The image runs as a non-root user on a read-only root filesystem. Unraid's appdata belongs
+       to nobody:users (99:100), so the container runs as that user to write /data. -->
+  <ExtraParams>--read-only --user 99:100 --cap-drop=ALL --security-opt=no-new-privileges:true --tmpfs /tmp --stop-timeout=70</ExtraParams>
+  <ExtraSearchTerms>password manager vault authenticator passkeys totp</ExtraSearchTerms>
+  <License>AGPL-3.0</License>
+  <Config Name="Web port" Target="8080" Default="8080" Mode="tcp" Description="The API, the web vault and both WebSocket routes, on one port." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/klavidor-server" Mode="rw" Description="The database, server.key, attachments and backups. Back up server.key apart from the data." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/klavidor-server</Config>
+  <Config Name="Server key folder" Target="/run/server-key" Default="" Mode="ro" Description="Optional. A folder outside appdata that holds server.key, so that a copy of appdata doesn't hold the key. Move the file there, make it readable by user 99 (the one the container runs as, group 100), and set Server key file below." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Server key file" Target="KEMLOCK_SERVER_KEY_FILE" Default="" Mode="" Description="Empty uses server.key in Data. With the folder above: /run/server-key/server.key" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Domain" Target="KEMLOCK_DOMAIN" Default="" Mode="" Description="The public address clients use, such as https://vault.example.com. Required behind a proxy." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Allow sign-ups" Target="KEMLOCK_SIGNUPS_ALLOWED" Default="false" Mode="" Description="Let anyone who can reach the server make an account. Without it, the admin invites people." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="Log level" Target="KEMLOCK_LOG_LEVEL" Default="info" Mode="" Description="error, warn, info, debug or trace." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
+  <Config Name="Client IP header" Target="KEMLOCK_IP_HEADER" Default="" Mode="" Description="Behind a proxy, the header that carries the client address, such as X-Forwarded-For." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trusted proxies" Target="KEMLOCK_TRUSTED_PROXIES" Default="" Mode="" Description="Comma-separated proxy addresses the client IP header is trusted from, such as your proxy container's IP." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Private SSO provider" Target="KEMLOCK_SSO_ALLOW_PRIVATE" Default="false" Mode="" Description="true allows a single sign-on provider on your own network or on this machine. Needed for such a provider." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Database URL" Target="KEMLOCK_DATABASE_URL" Default="" Mode="" Description="Empty uses SQLite in /data. Or postgres://user:password@host/kemlock." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Arsslensoft makes Klavidor, a free and open source password manager and authenticator that you can host yourself.</Profile>
+  <Icon>https://raw.githubusercontent.com/Arsslensoft/unraid-templates/main/klavidor-server.png</Icon>
+  <WebPage>https://github.com/Arsslensoft</WebPage>
+</CommunityApplications>
