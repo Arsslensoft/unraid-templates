@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>klavidor-server</Name>
-  <Repository>ghcr.io/arsslensoft/klavidor-server:0.6</Repository>
+  <Repository>ghcr.io/arsslensoft/klavidor-server:0.7</Repository>
   <Registry>https://github.com/Arsslensoft/Klavidor-Server/pkgs/container/klavidor-server</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
